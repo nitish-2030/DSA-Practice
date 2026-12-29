@@ -46,9 +46,9 @@ All elements are distinct.
 ## Solution
 
 **Language:** JavaScript  
-**Runtime:** 33 ms (beats 38.97%)  
-**Memory:** 87.5 MB (beats 17.72%)  
-**Submitted:** 2026-12-29T11:34:56.720Z  
+**Runtime:** 26 ms (beats 85.81%)  
+**Memory:** 81.4 MB (beats 56.82%)  
+**Submitted:** 2026-12-29T11:36:14.507Z  
 
 ```js
 /**
@@ -56,13 +56,18 @@ All elements are distinct.
  * @return {boolean}
  */
 var containsDuplicate = function(nums) {
-    let set = new Set();
-    for (let num of nums){
-        if (set.has(num)){
+
+    let map = new Map();
+
+    for (let i = 0; i < nums.length; i++) {
+
+        if (map.has(nums[i])) {
             return true;
         }
-        set.add(num)
+
+        map.set(nums[i], i);
     }
+
     return false;
 };
 ```
