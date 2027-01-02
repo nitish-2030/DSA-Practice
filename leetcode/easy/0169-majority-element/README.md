@@ -44,9 +44,9 @@ Output: 2
 ## Solution
 
 **Language:** JavaScript  
-**Runtime:** 5 ms (beats 61.32%)  
-**Memory:** 65.1 MB (beats 50.50%)  
-**Submitted:** 2027-01-02T17:59:25.058Z  
+**Runtime:** 1 ms (beats 85.46%)  
+**Memory:** 64 MB (beats 75.63%)  
+**Submitted:** 2027-01-02T18:12:05.518Z  
 
 ```js
 /**
@@ -54,20 +54,22 @@ Output: 2
  * @return {number}
  */
 var majorityElement = function(nums) {
-    let freq = {};
-    for (let i = 0; i < nums.length; i ++){
-        let num = nums[i]
-        freq[num] = (freq[num]|| 0)+1;
+    let candidate = 0;
+    let count = 0;
+    for (let i = 0; i < nums.length ; i ++){
+        
 
-    }
-    let keys = Object.keys(freq);
-
-    for (let i = 0 ; i < keys.length; i++){
-        let key = keys[i];
-        if (freq[key]> nums.length/2){
-            return Number(key);
+        if (count === 0){
+            candidate = nums[i];
         }
+        if (nums[i]=== candidate){
+            count++;
+        }else{
+            count--;
+        }
+
     }
+    return candidate;
 };
 ```
 
